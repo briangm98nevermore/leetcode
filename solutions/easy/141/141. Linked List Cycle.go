@@ -95,19 +95,5 @@ func main() {
 
 	simplelist := listutils.CreateList(slice)
 
-	// head := &listutils.ListNode{Val: 1}
-	// node1 := &listutils.ListNode{Val: 2}
-	// node2 := &listutils.ListNode{Val: 3}
-	// node3 := &listutils.ListNode{Val: 4}
-	// node4 := &listutils.ListNode{Val: 5}
-	// node5 := &listutils.ListNode{Val: 6}
-
-	// head.Next = node1
-	// node1.Next = node2
-	// node2.Next = node3
-	// node3.Next = node4
-	// node4.Next = node5
-	// node5.Next = node2
-
 	fmt.Println(hasCycle(simplelist))
 }
