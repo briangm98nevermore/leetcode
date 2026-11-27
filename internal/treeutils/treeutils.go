@@ -12,7 +12,7 @@ type TreeNode struct {
 // CreateTree construye un árbol binario a partir de un slice.
 // -1 significa nodo nulo.
 func CreateTree(nums []int) *TreeNode {
-	
+
 	if len(nums) == 0 {
 		return nil
 	}
