@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"leetcode/internal/listutils"
 )
 
@@ -90,10 +91,52 @@ Follow up: Could you write a solution that runs in O(m + n) time and use only O(
 
 func getIntersectionNode(headA, headB *listutils.ListNode) *listutils.ListNode {
 
-	simplelinkedlist := &listutils.ListNode{}
-	return simplelinkedlist
+	node1 := headA
+	node2 := headB
+
+	for node1 != nil || node2 != nil {
+
+        if node1 == node2 {
+            return node1
+        }
+
+        if node1 == nil {
+            node1 = headB
+        }else {
+            node1 = node1.Next
+        }
+
+        if node2 == nil {
+            node2 = headA
+        }else {
+            node2 = node2.Next
+        }
+        
+     }
+
+	return nil
 }
 
 func main() {
 
+	a1 := &listutils.ListNode{Val: 1}
+	a2 := &listutils.ListNode{Val: 2}
+	b1 := &listutils.ListNode{Val: 3}
+	b2 := &listutils.ListNode{Val: 4}
+	b3 := &listutils.ListNode{Val: 5}
+	c1 := &listutils.ListNode{Val: 6}
+	c2 := &listutils.ListNode{Val: 7}
+	c3 := &listutils.ListNode{Val: 8}
+
+	a1.Next = a2
+	a2.Next = c1
+	b1.Next = b2
+	b2.Next = b3
+	b3.Next = c1
+	c1.Next = c2
+	c2.Next = c3
+
+	result := getIntersectionNode(a1, b1)
+
+	fmt.Println(result.Val)
 }
