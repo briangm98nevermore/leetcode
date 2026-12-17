@@ -69,7 +69,7 @@ func convertToTitle(columnNumber int) string {
 
 func main() {
 
-	show := convertToTitle(702)
+	show := convertToTitle(701)
 
 	fmt.Println(show)
 }
